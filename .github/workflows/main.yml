@@ -38,5 +38,3 @@ jobs:
           git add video.mp4
           git commit -m "Yeni video uretildi" || true
           git push
-
-      
