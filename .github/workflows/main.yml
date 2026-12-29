@@ -1,9 +1,7 @@
-name: Gunluk Shorts Uretimi
+name: Shorts Video Uretimi
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 6 * * *"
 
 permissions:
   contents: write
@@ -20,20 +18,25 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Bagimliliklari kur
+      - name: FFmpeg kur
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
+
+      - name: Gerekli paketleri kur
+        run: |
           pip install -r requirements.txt
 
       - name: Video uret
         run: |
-          python main.py --metin "Bir hamam bocegi dusun. Evin en hizli kosucusu o olabilir. Sen isigi acinca kacmasinin sebebi seni tanimasi degil. Karanlikta saklanmayi seviyor." --cikti video.mp4
+          python main.py --metin "Bir hamam bocegi dusun. Karanlikta saklanmayi sever. Ama isik acilinca saniyeler icinde ortadan kaybolur. Doganin en sasirtici canlilarindan biri!" --cikti video.mp4
 
       - name: Videoyu kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add video.mp4
-          git commit -m "Yeni video"
+          git commit -m "Yeni video uretildi" || true
           git push
+
+      
