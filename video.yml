@@ -1,0 +1,40 @@
+name: Gunluk Shorts Uretimi
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Bagimliliklari kur
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Video uret
+        run: |
+          python main.py --metin "Bir hamam bocegi dusun. Evin en hizli kosucusu o olabilir. Sen isigi acinca kacmasinin sebebi seni tanimasi degil, karanlikta saklanmayi sevmesidir. Bir sonraki videoda daha sasirtici bir bilgi var." --cikti video.mp4
+
+      - name: Videoyu depoya kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add video.mp4
+          git commit -m "Gunluk video uretildi" || echo "Yeni degisiklik yok"
+          git push
